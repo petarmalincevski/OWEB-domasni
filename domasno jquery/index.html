@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Контакти</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f6fa;
+            color: #20344b;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 24px;
+            background-color: white;
+            border-radius: 16px;
+        }
+
+        header, .polinja {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        header {
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        input, select, button {
+            font-size: 16px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        input {
+            flex: 1 1 160px;
+            min-width: 0;
+        }
+
+        button {
+            cursor: pointer;
+            background-color: #edf2f7;
+        }
+
+        button:hover {
+            filter: brightness(94%);
+        }
+
+        #nov, form button {
+            background-color: #087565;
+            color: white;
+        }
+
+        #forma {
+            display: none;
+            margin-bottom: 18px;
+        }
+
+        .tabela {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            text-align: left;
+        }
+
+        td, th {
+            padding: 12px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        th {
+            background-color: #e5f4f1;
+            color: #155c54;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tbody tr:hover {
+            background-color: #eff9f7;
+        }
+
+        .brisi {
+            color: #ac3342;
+            background-color: #fff0f1;
+            font-size: 14px;
+            padding: 6px 10px;
+        }
+
+        #nema {
+            display: none;
+            text-align: center;
+            color: red;
+        }
+
+        #broj {
+            color: #52647a;
+            font-size: 14px;
+        }
+
+        @media (max-width: 550px) {
+            main {
+                padding: 14px;
+                margin-top: 16px;
+            }
+
+            input {
+                flex-basis: 100%;
+            }
+
+            td, th {
+                padding: 10px 3px;
+                font-size: 13px;
+            }
+
+            td:nth-child(3) {
+                overflow-wrap: anywhere;
+            }
+
+            .brisi {
+                font-size: 12px;
+                padding: 6px 4px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <header>
+        <h1>Контакти</h1>
+
+        <button id="nov" aria-expanded="false">
+            + Нов контакт
+        </button>
+    </header>
+
+    <form id="forma">
+
+        <div class="polinja">
+
+            <input type="text" id="ime"
+                   placeholder="Име" required pattern=".*\S.*">
+
+            <input type="text" id="prezime"
+                   placeholder="Презиме" required pattern=".*\S.*">
+
+            <input type="email" id="email"
+                   placeholder="Е-пошта" required>
+
+            <button type="submit">Зачувај</button>
+
+        </div>
+
+    </form>
+
+    <div class="polinja">
+
+        <input id="myInput" type="text"
+               placeholder="Пребарај контакти...">
+
+        <select id="kolona">
+
+            <option value="all">Сите колони</option>
+            <option value="0">Име</option>
+            <option value="1">Презиме</option>
+            <option value="2">Е-пошта</option>
+
+        </select>
+
+        <button id="iscisti">Исчисти</button>
+
+    </div>
+
+    <div class="tabela">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Име</th>
+                    <th>Презиме</th>
+                    <th>Е-пошта</th>
+                    <th>Акција</th>
+                </tr>
+            </thead>
+
+            <tbody id="myTable">
+
+                <tr>
+                    <td>John</td>
+                    <td>Doe</td>
+                    <td>john@example.com</td>
+                </tr>
+
+                <tr>
+                    <td>Mary</td>
+                    <td>Moe</td>
+                    <td>mary@mail.com</td>
+                </tr>
+
+                <tr>
+                    <td>July</td>
+                    <td>Dooley</td>
+                    <td>july@greatstuff.com</td>
+                </tr>
+
+                <tr>
+                    <td>Anja</td>
+                    <td>Ravendale</td>
+                    <td>a_r@test.com</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p id="nema"></p>
+    <p id="broj"></p>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
